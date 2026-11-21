@@ -1,9 +1,4 @@
-import {
-    GitHubError,
-    getBranches,
-    getPullRequests,
-    getRateLimit,
-} from '../../lib/github';
+import { GitHubError, getBranches, getPullRequests, getRateLimit } from '../../lib/github';
 import { buildActivity, deriveCiStatus, toDisplayPull } from '../../lib/mapPullRequest';
 
 import DashboardLayout from '../../components/core/DashboardLayout';
@@ -44,8 +39,7 @@ export default async function Root({ authToken, userName, repoName }: RootProps)
     if (!pulls) {
         const reason = pullsResult.status === 'rejected' ? pullsResult.reason : null;
         const notFound = reason instanceof GitHubError && reason.status === 404;
-        const rateLimited =
-            reason instanceof GitHubError && (reason.status === 403 || reason.status === 429);
+        const rateLimited = reason instanceof GitHubError && (reason.status === 403 || reason.status === 429);
         return (
             <ErrorPanel
                 message={
@@ -74,8 +68,7 @@ export default async function Root({ authToken, userName, repoName }: RootProps)
         {
             name: 'API',
             val: corePct == null ? 'UNKNOWN' : corePct > 20 ? 'NOMINAL' : 'DEGRADED',
-            color:
-                corePct == null ? 'text-amber-600/60' : corePct > 20 ? 'text-green-400' : 'text-orange-400',
+            color: corePct == null ? 'text-amber-600/60' : corePct > 20 ? 'text-green-400' : 'text-orange-400',
         },
         {
             name: 'CI GRID',

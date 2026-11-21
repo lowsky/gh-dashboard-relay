@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { FolderGit2, GitPullRequest, History, Star } from 'lucide-react';
 
 import { getAccessToken } from '../../lib/getAccessToken';
-import { GitHubError, GitHubRepo, getUserRepos } from '../lib/github';
+import type { GitHubRepo } from '../lib/github';
+import { GitHubError, getUserRepos } from '../lib/github';
 import AuthPanel from '../components/AuthPanel';
 import Card, { CardHeader } from '../components/core/Card';
 import ErrorPanel from '../components/ErrorPanel';
@@ -53,14 +54,14 @@ export default async function RosiUserPage({ params }: { params: Promise<{ userN
                             {userName}
                         </h1>
                         <div className="text-[10px] text-amber-600/60 tracking-widest">
-                            SQUADRON: {userName} // {repos.length} VESSELS
+                            SQUADRON: {userName} {'//'} {repos.length} VESSELS
                         </div>
                     </div>
-                    <a
+                    <Link
                         href="/rosi"
                         className="text-[10px] tracking-widest text-amber-600/60 hover:text-amber-400/80">
                         HQ
-                    </a>
+                    </Link>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
@@ -70,9 +71,7 @@ export default async function RosiUserPage({ params }: { params: Promise<{ userN
                                 <div className="p-3 space-y-2">
                                     <CardHeader icon={<FolderGit2 className="w-3 h-3" />} title={repo.name} />
                                     {repo.description && (
-                                        <p className="text-[11px] text-amber-300/70 line-clamp-2">
-                                            {repo.description}
-                                        </p>
+                                        <p className="text-[11px] text-amber-300/70 line-clamp-2">{repo.description}</p>
                                     )}
                                     <div className="flex justify-between text-[10px] text-amber-600/60 pt-1">
                                         <span className="flex items-center gap-1">

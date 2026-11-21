@@ -17,8 +17,8 @@ export default function AuthPanel({ originalUrl }: AuthPanelProps) {
                 <div className="p-4 space-y-3">
                     <CardHeader icon={<ShieldAlert className="w-3 h-3" />} title="AUTHENTICATION REQUIRED" />
                     <p className="text-xs text-amber-300/80">
-                        The rosi bridge needs a GitHub token to fetch real data. Authorize this app with
-                        GitHub, then come back:
+                        The rosi bridge needs a GitHub token to fetch real data. Authorize this app with GitHub, then
+                        come back:
                     </p>
                     <a
                         href={`/api/auth/login?original_url=${encodeURIComponent(originalUrl)}`}

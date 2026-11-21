@@ -128,9 +128,9 @@ export default function PRTable({
                             <button
                                 onClick={onCreate}
                                 className="flex items-center gap-1.5 bg-amber-900/30 border border-amber-900/50 rounded px-3 py-1.5 text-[10px] font-bold tracking-wider text-amber-300/90 hover:bg-amber-900/50 transition-all">
-                                    <Plus className="w-3 h-3" />
-                                    NEW TRANSMISSION
-                                </button>
+                                <Plus className="w-3 h-3" />
+                                NEW TRANSMISSION
+                            </button>
                         )}
                     </div>
 

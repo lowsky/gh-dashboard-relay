@@ -72,7 +72,9 @@ export default function PRTableRow({
                 </div>
 
                 {!readOnly && (
-                    <div className="flex items-center gap-1 w-16 md:w-20 justify-end" onClick={(e) => e.stopPropagation()}>
+                    <div
+                        className="flex items-center gap-1 w-16 md:w-20 justify-end"
+                        onClick={(e) => e.stopPropagation()}>
                         <button
                             onClick={() => onEdit?.(pr)}
                             className="p-1 hover:bg-amber-900/30 rounded transition-colors text-amber-600/60 hover:text-amber-400/80">

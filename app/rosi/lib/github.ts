@@ -70,9 +70,8 @@ export interface GitHubRateLimit {
     search: { limit: number; remaining: number; reset: number };
 }
 
-async function gh<T>(token: string | undefined, path: string, init?: RequestInit): Promise<T> {
+async function gh<T>(token: string | undefined, path: string): Promise<T> {
     const res = await fetch(`${GITHUB_API_BASE}${path}`, {
-        ...init,
         // A dashboard is a live view: never serve stale GitHub data.
         cache: 'no-store',
         headers: {
@@ -97,10 +96,7 @@ export function getPullRequests(
     repo: string,
     state: 'open' | 'closed' | 'all' = 'all'
 ): Promise<GitHubPull[]> {
-    return gh(
-        token,
-        `/repos/${owner}/${repo}/pulls?state=${state}&per_page=100&sort=updated&direction=desc`
-    );
+    return gh(token, `/repos/${owner}/${repo}/pulls?state=${state}&per_page=100&sort=updated&direction=desc`);
 }
 
 export function getBranches(token: string, owner: string, repo: string): Promise<GitHubBranch[]> {

@@ -44,9 +44,7 @@ export function toDisplayPull(pr: GitHubPull, repository: string): PullRequest {
  */
 export function deriveCiStatus(pulls: GitHubPull[]): SystemStatus {
     const failing = ['checks_failed', 'unstable', 'dirty', 'blocked'];
-    return pulls.some((pr) => !pr.merged_at && failing.includes(pr.mergeable_state))
-        ? 'warning'
-        : 'secure';
+    return pulls.some((pr) => !pr.merged_at && failing.includes(pr.mergeable_state)) ? 'warning' : 'secure';
 }
 
 /**
