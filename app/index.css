@@ -1,6 +1,7 @@
 @import 'inter-ui/inter.css';
 
 html {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
+/*	background-color: var(--chakra-colors-bg, #000);
+*/
 }
-
