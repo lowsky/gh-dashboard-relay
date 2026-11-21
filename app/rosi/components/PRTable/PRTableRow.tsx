@@ -8,16 +8,18 @@ interface PRTableRowProps {
     pr: PullRequest;
     index: number;
     isExpanded: boolean;
+    readOnly?: boolean;
     onToggle: () => void;
-    onDelete: (id: string) => void;
-    onEdit: (pr: PullRequest) => void;
-    onStatusChange: (id: string, status: PullRequest['status']) => void;
+    onDelete?: (id: string) => void;
+    onEdit?: (pr: PullRequest) => void;
+    onStatusChange?: (id: string, status: PullRequest['status']) => void;
 }
 
 export default function PRTableRow({
     pr,
     index,
     isExpanded,
+    readOnly = false,
     onToggle,
     onDelete,
     onEdit,
@@ -69,18 +71,20 @@ export default function PRTableRow({
                     })}
                 </div>
 
-                <div className="flex items-center gap-1 w-16 md:w-20 justify-end" onClick={(e) => e.stopPropagation()}>
-                    <button
-                        onClick={() => onEdit(pr)}
-                        className="p-1 hover:bg-amber-900/30 rounded transition-colors text-amber-600/60 hover:text-amber-400/80">
-                        <Edit3 className="w-3 h-3" />
-                    </button>
-                    <button
-                        onClick={() => onDelete(pr.id)}
-                        className="p-1 hover:bg-red-900/30 rounded transition-colors text-amber-600/60 hover:text-red-400/80">
-                        <Trash2 className="w-3 h-3" />
-                    </button>
-                </div>
+                {!readOnly && (
+                    <div className="flex items-center gap-1 w-16 md:w-20 justify-end" onClick={(e) => e.stopPropagation()}>
+                        <button
+                            onClick={() => onEdit?.(pr)}
+                            className="p-1 hover:bg-amber-900/30 rounded transition-colors text-amber-600/60 hover:text-amber-400/80">
+                            <Edit3 className="w-3 h-3" />
+                        </button>
+                        <button
+                            onClick={() => onDelete?.(pr.id)}
+                            className="p-1 hover:bg-red-900/30 rounded transition-colors text-amber-600/60 hover:text-red-400/80">
+                            <Trash2 className="w-3 h-3" />
+                        </button>
+                    </div>
+                )}
             </div>
 
             {isExpanded && (
@@ -119,22 +123,36 @@ export default function PRTableRow({
                         </CardSection>
                     )}
 
-                    <div className="mt-3 flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[9px] text-amber-600/60 mr-1">STATUS CHANGE:</span>
-                        {ALL_STATUSES.map((s) => (
-                            <button
-                                key={s}
-                                onClick={() => onStatusChange(pr.id, s)}
-                                disabled={pr.status === s}
-                                className={`text-[9px] px-2 py-1 rounded border transition-all ${
-                                    pr.status === s
-                                        ? `${STATUS_CONFIG[s].color} bg-amber-950/40 border-amber-900/40 font-bold`
-                                        : 'text-amber-600/60 bg-amber-950/20 border-amber-900/20 hover:bg-amber-950/40 hover:text-amber-400/80'
-                                }`}>
-                                {STATUS_CONFIG[s].label}
-                            </button>
-                        ))}
-                    </div>
+                    {readOnly ? (
+                        pr.url && (
+                            <div className="mt-3">
+                                <a
+                                    href={pr.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-block text-[9px] px-2 py-1 rounded border text-amber-400/80 bg-amber-950/20 border-amber-900/40 hover:bg-amber-950/40 transition-all">
+                                    VIEW ON GITHUB ↗
+                                </a>
+                            </div>
+                        )
+                    ) : (
+                        <div className="mt-3 flex items-center gap-1.5 flex-wrap">
+                            <span className="text-[9px] text-amber-600/60 mr-1">STATUS CHANGE:</span>
+                            {ALL_STATUSES.map((s) => (
+                                <button
+                                    key={s}
+                                    onClick={() => onStatusChange?.(pr.id, s)}
+                                    disabled={pr.status === s}
+                                    className={`text-[9px] px-2 py-1 rounded border transition-all ${
+                                        pr.status === s
+                                            ? `${STATUS_CONFIG[s].color} bg-amber-950/40 border-amber-900/40 font-bold`
+                                            : 'text-amber-600/60 bg-amber-950/20 border-amber-900/20 hover:bg-amber-950/40 hover:text-amber-400/80'
+                                    }`}>
+                                    {STATUS_CONFIG[s].label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
                 </div>
             )}
         </Card>

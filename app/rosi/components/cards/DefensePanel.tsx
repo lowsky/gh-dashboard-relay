@@ -1,3 +1,4 @@
+'use client';
 import { useState } from 'react';
 import Card, { CardHeader } from '../core/Card';
 import { Shield, Lock, Unlock } from 'lucide-react';
@@ -5,10 +6,15 @@ import type { SystemStatus } from '../../types';
 
 interface DefensePanelProps {
     onStatusChange?: (status: SystemStatus) => void;
+    /**
+     * Initial status derived from real CI state; the buttons stay
+     * interactive and override it locally.
+     */
+    status?: SystemStatus;
 }
 
-export default function DefensePanel({ onStatusChange }: DefensePanelProps) {
-    const [systemStatus, setSystemStatus] = useState<SystemStatus>('secure');
+export default function DefensePanel({ onStatusChange, status = 'secure' }: DefensePanelProps) {
+    const [systemStatus, setSystemStatus] = useState<SystemStatus>(status);
 
     const handleChange = (status: SystemStatus) => {
         setSystemStatus(status);

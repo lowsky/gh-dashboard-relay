@@ -69,21 +69,22 @@ It shows GitHub Feature Branches together with their build state and link to eac
         <Card.Header>
             <PiGithubLogoDuotone />
             <span>
-                Sci-fi dashboard <strong>rosi</strong> – plain <strong>React state</strong>, mock data
+                Browse repositories or pull requests with plain <strong>fetch</strong> + RSC – no GraphQL client
             </span>
         </Card.Header>
         <Card.Body>
+            Links with user <strong>lowsky</strong> in URL parameter:
             <ButtonGroup size="sm" variant="outline">
                 <Button asChild>
-                    <Link href="/rosi/demo">
-                        <GoGitBranch />
-                        <Text>Open Demo</Text>
+                    <Link href="/rosi/lowsky">
+                        <GoRepo />
+                        <Text>View Repositories</Text>
                     </Link>
                 </Button>
                 <Button asChild>
-                    <Link href="/rosi">
-                        <GoRepo />
-                        <Text>About</Text>
+                    <Link href="/rosi/demo">
+                        <GoGitBranch />
+                        <Text>Mock Demo</Text>
                     </Link>
                 </Button>
             </ButtonGroup>

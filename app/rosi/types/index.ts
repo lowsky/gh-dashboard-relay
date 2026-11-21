@@ -12,6 +12,8 @@ export type PullRequest = {
     description: string | null;
     created_at: string;
     updated_at: string;
+    /** Only present when backed by real GitHub data: the PR's web URL. */
+    url?: string;
 };
 
 export type PullRequestInsert = Omit<PullRequest, 'id' | 'created_at' | 'updated_at'>;

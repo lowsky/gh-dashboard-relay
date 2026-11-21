@@ -1,3 +1,4 @@
+'use client';
 import { useState, useMemo } from 'react';
 import { Search, Filter, Plus, ChevronDown, ChevronUp } from 'lucide-react';
 import Card from '../core/Card';
@@ -7,14 +8,27 @@ import PRTableRow from './PRTableRow';
 
 interface PRTableProps {
     prs: PullRequest[];
-    loading: boolean;
-    onDelete: (id: string) => void;
-    onStatusChange: (id: string, status: PullRequest['status']) => void;
-    onEdit: (pr: PullRequest) => void;
-    onCreate: () => void;
+    loading?: boolean;
+    /**
+     * Real GitHub data is read-only for now: hide create/edit/delete
+     * and the status-change buttons.
+     */
+    readOnly?: boolean;
+    onDelete?: (id: string) => void;
+    onStatusChange?: (id: string, status: PullRequest['status']) => void;
+    onEdit?: (pr: PullRequest) => void;
+    onCreate?: () => void;
 }
 
-export default function PRTable({ prs, loading, onDelete, onStatusChange, onEdit, onCreate }: PRTableProps) {
+export default function PRTable({
+    prs,
+    loading = false,
+    readOnly = false,
+    onDelete,
+    onStatusChange,
+    onEdit,
+    onCreate,
+}: PRTableProps) {
     const [searchQuery, setSearchQuery] = useState('');
     const [filterStatus, setFilterStatus] = useState<string>('all');
     const [sortField, setSortField] = useState<SortField>('created_at');
@@ -109,13 +123,15 @@ export default function PRTable({ prs, loading, onDelete, onStatusChange, onEdit
                             </select>
                         </div>
 
-                        {/* New PR Button */}
-                        <button
-                            onClick={onCreate}
-                            className="flex items-center gap-1.5 bg-amber-900/30 border border-amber-900/50 rounded px-3 py-1.5 text-[10px] font-bold tracking-wider text-amber-300/90 hover:bg-amber-900/50 transition-all">
-                            <Plus className="w-3 h-3" />
-                            NEW TRANSMISSION
-                        </button>
+                        {/* New PR Button (mock mode only) */}
+                        {!readOnly && (
+                            <button
+                                onClick={onCreate}
+                                className="flex items-center gap-1.5 bg-amber-900/30 border border-amber-900/50 rounded px-3 py-1.5 text-[10px] font-bold tracking-wider text-amber-300/90 hover:bg-amber-900/50 transition-all">
+                                    <Plus className="w-3 h-3" />
+                                    NEW TRANSMISSION
+                                </button>
+                        )}
                     </div>
 
                     {/* Sort headers */}
@@ -125,7 +141,7 @@ export default function PRTable({ prs, loading, onDelete, onStatusChange, onEdit
                         <SortButton field="status" label="STATUS" width="w-24" />
                         <SortButton field="priority" label="PRIORITY" width="w-20" />
                         <SortButton field="created_at" label="RECVD" width="w-28" />
-                        <span className="w-20 text-right">ACTIONS</span>
+                        {!readOnly && <span className="w-20 text-right">ACTIONS</span>}
                     </div>
                 </div>
             </Card>
@@ -147,6 +163,7 @@ export default function PRTable({ prs, loading, onDelete, onStatusChange, onEdit
                             pr={pr}
                             index={idx}
                             isExpanded={expandedPr === pr.id}
+                            readOnly={readOnly}
                             onToggle={() => setExpandedPr((prev) => (prev === pr.id ? null : pr.id))}
                             onDelete={onDelete}
                             onEdit={onEdit}

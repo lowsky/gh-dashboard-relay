@@ -1,3 +1,4 @@
+'use client';
 import { useState, useEffect } from 'react';
 
 function formatTime(date: Date) {
@@ -7,7 +8,15 @@ function formatDate(date: Date) {
     return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' });
 }
 
-export default function Header() {
+interface HeaderProps {
+    title?: string;
+    sub?: string;
+}
+
+export default function Header({
+    title = 'Rocinante',
+    sub = 'REGISTRY: MCRN-287451 // MERGE CONTROL',
+}: HeaderProps = {}) {
     const [time, setTime] = useState(new Date());
 
     useEffect(() => {
@@ -21,11 +30,9 @@ export default function Header() {
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(0,255,0,0.6)]" />
                 <div>
                     <h1 className="text-sm md:text-lg font-bold tracking-[0.3em] text-amber-200/90 uppercase">
-                        Rocinante
+                        {title}
                     </h1>
-                    <div className="text-[10px] text-amber-600/60 tracking-widest">
-                        REGISTRY: MCRN-287451 // MERGE CONTROL
-                    </div>
+                    <div className="text-[10px] text-amber-600/60 tracking-widest">{sub}</div>
                 </div>
             </div>
             <div className="text-right">

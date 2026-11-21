@@ -1,4 +1,5 @@
 import React from 'react';
+import { LinkList } from '../../components/LinkList';
 import InternalLink from '../../components/InternalLink';
 import { NavBar } from '../../components/NavBar';
 import Breadcrumbs from '../../components/Breadcrumbs';
@@ -7,6 +8,14 @@ import Breadcrumbs from '../../components/Breadcrumbs';
 
 <Breadcrumbs items={[{ label: 'Rosi', href: '/rosi' }]} />
 
-- The sci-fi themed dashboard, in its demo form: plain React state + mock data, no GitHub API.
+- Loading a user's repositories and pull requests with **plain `fetch` in React server components** – no GraphQL client:
 
-Open <InternalLink href="./rosi/demo">rosi/demo</InternalLink> for the demo dashboard.
+Open <InternalLink href="./rosi/lowsky">rosi/lowsky</InternalLink> for fetching the repositories of user **lowsky**
+
+- or any repository directly:
+
+<LinkList rootPath="/rosi" />
+
+- or the self-contained mock data demo (localStorage, sci-fi fiction):
+
+<InternalLink href="./rosi/demo">rosi/demo</InternalLink>
