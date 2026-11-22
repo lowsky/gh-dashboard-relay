@@ -1,0 +1,21 @@
+import React from 'react';
+import { LinkList } from '../../components/LinkList';
+import InternalLink from '../../components/InternalLink';
+import { NavBar } from '../../components/NavBar';
+import Breadcrumbs from '../../components/Breadcrumbs';
+
+<NavBar navItems={[{ label: 'Rosi', href: '/roci' }]} />
+
+<Breadcrumbs items={[{ label: 'Rosi', href: '/roci' }]} />
+
+- Loading a user's repositories and pull requests with **plain `fetch` in React server components** – no GraphQL client:
+
+Open <InternalLink href="./roci/lowsky">roci/lowsky</InternalLink> for fetching the repositories of user **lowsky**
+
+- or any repository directly:
+
+<LinkList rootPath="/roci" />
+
+- or the self-contained mock data demo (localStorage, sci-fi fiction):
+
+<InternalLink href="./roci/demo">roci/demo</InternalLink>
