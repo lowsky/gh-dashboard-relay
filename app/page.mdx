@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, Card, Group, Link, Text } from '@chakra-ui/react';
+import { Button, ButtonGroup, Card, SimpleGrid, GridItem, Link, Text } from '@chakra-ui/react';
 import { GoGitBranch, GoRepo } from 'react-icons/go';
 import { PiGithubLogoDuotone } from 'react-icons/pi';
 
@@ -14,7 +14,8 @@ import { NavBar } from '../components/NavBar';
 
 It shows GitHub Feature Branches together with their build state and link to each deployment, for live view of each branch.
 
-<Group>
+<SimpleGrid minChildWidth="sm" gap="24px">
+    <GridItem>
     <Card.Root>
         <Card.Header>
             <PiGithubLogoDuotone />
@@ -40,6 +41,8 @@ It shows GitHub Feature Branches together with their build state and link to eac
             </ButtonGroup>
         </Card.Body>
     </Card.Root>
+    </GridItem>
+    <GridItem>
     <Card.Root>
         <Card.Header>
             <PiGithubLogoDuotone />
@@ -65,6 +68,9 @@ It shows GitHub Feature Branches together with their build state and link to eac
             </ButtonGroup>
         </Card.Body>
     </Card.Root>
+    </GridItem>
+    <GridItem>
+
     <Card.Root>
         <Card.Header>
             <PiGithubLogoDuotone />
@@ -90,16 +96,18 @@ It shows GitHub Feature Branches together with their build state and link to eac
             </ButtonGroup>
         </Card.Body>
     </Card.Root>
-</Group>
+    </GridItem>
+
+</SimpleGrid>
 
 <br />
 
-### Auth\*
+### Auth
 
 After accepting this web app to authenticate against GitHub, it will fetch information from
 GitHub via GraphQL:
 
-All will be done and cached only in the browser on the **client side**!
+??? ~~All~~ most will be done and cached only in the browser on the **client side**!
 
 It keeps the generated auth token for it in the cookie 🍪.
 
@@ -107,15 +115,15 @@ It keeps the generated auth token for it in the cookie 🍪.
 
 - [NEXTJS](https://nextjs.org/) - app router
 - [Relay](https://relay.dev/)
-- [Aoollo](https://apollographql.com)
+- [Apollo](https://apollographql.com)
 - [GraphQL](https://graphql.org/)
 - [GitHub GraphQL api](https://graphql.github.com)
+- [Storybook](https://storybook.js.org)
 
 ## Design
 
 - [chakra-ui](https://chakra-ui.com/)
-- See latest [storybook here](https://www.chromatic.com/library?appId=5afab010f1d19900240b5469)
-
+- Visual regression testing with Chromatic [storybook here](https://www.chromatic.com/library?appId=5afab010f1d19900240b5469&view=tests&dayrange=7)
 ---
 
 Thx for favicon - [Beach Chair](https://icons8.com/icon/fLvnuDaglUNd/beach-chair) icon by [Icons8](https://icons8.com)
