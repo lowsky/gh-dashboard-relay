@@ -10,7 +10,7 @@ function formatDate(date: Date) {
 
 interface HeaderProps {
     title?: string;
-    sub?: string;
+    sub?: string | React.ReactNode;
 }
 
 export default function Header({

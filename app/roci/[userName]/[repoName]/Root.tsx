@@ -91,7 +91,18 @@ export default async function Root({ authToken, userName, repoName }: RootProps)
     return (
         <div className="roci-root">
             <DashboardLayout
-                header={<Header title={repoName} sub={`REGISTRY: ${userName}/${repoName} // MERGE CONTROL`} />}
+                header={
+                    <Header
+                        title={repoName}
+                        sub={
+                            <>
+                                <a href={`/roci/${userName}`}>{`REGISTRY: ${userName}`}</a>/
+                                <a href={`https://www.github.com/${userName}/${repoName}`}>${repoName}</a>
+                                {` // MERGE CONTROL`}
+                            </>
+                        }
+                    />
+                }
                 leftSidebar={
                     <>
                         <OpsSummary prs={prs} />
