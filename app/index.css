@@ -2,5 +2,13 @@
 
 html {
     font-family: 'Inter', sans-serif;
+
+    /* set default: to avoid the flashing white screen on a new page, */
+    --chakra-colors-bg: #000;
+
+    &.light {
+        /* when switching the theme to light mode, let's override the general bg color */
+        --chakra-colors-bg: #fff;
+    }
 }
 

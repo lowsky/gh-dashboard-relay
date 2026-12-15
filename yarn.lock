@@ -9010,6 +9010,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cookie-prefs@npm:0.2.4":
+  version: 0.2.4
+  resolution: "cookie-prefs@npm:0.2.4"
+  peerDependencies:
+    next: ">=14"
+    react: ">=18"
+  peerDependenciesMeta:
+    next:
+      optional: true
+    react:
+      optional: true
+  checksum: 10c0/c776dea85a97f9d479baec70f18c3e1a1c3de56d8badfe25a8f47ec088ca0d350dc7c131cead872c567b2a713eaf696a72c0df38c5ccc86a114aca2a6a63089d
+  languageName: node
+  linkType: hard
+
 "cosmiconfig@npm:^7.0.0":
   version: 7.1.0
   resolution: "cosmiconfig@npm:7.1.0"
@@ -9152,6 +9167,7 @@ __metadata:
     "@vitest/coverage-v8": "npm:5.1.2"
     chromatic: "npm:18.15.3"
     commander: "npm:15.1.0"
+    cookie-prefs: "npm:0.2.4"
     eslint: "npm:10.15.0"
     eslint-config-next: "npm:16.4.6"
     eslint-config-prettier: "npm:10.1.9"
@@ -9167,7 +9183,6 @@ __metadata:
     mcporter: "npm:0.17.1"
     meros: "npm:1.3.2"
     next: "npm:16.4.6"
-    next-themes: "npm:0.4.6"
     nextjs-toploader: "npm:3.9.17"
     playwright: "npm:1.65.1"
     prettier: "npm:3.10.1"
@@ -12874,16 +12889,6 @@ __metadata:
   version: 1.0.0
   resolution: "negotiator@npm:1.0.0"
   checksum: 10c0/4c559dd52669ea48e1914f9d634227c561221dd54734070791f999c52ed0ff36e437b2e07d5c1f6e32909fc625fe46491c16e4a8f0572567d4dd15c3a4fda04b
-  languageName: node
-  linkType: hard
-
-"next-themes@npm:0.4.6":
-  version: 0.4.6
-  resolution: "next-themes@npm:0.4.6"
-  peerDependencies:
-    react: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
-    react-dom: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
-  checksum: 10c0/83590c11d359ce7e4ced14f6ea9dd7a691d5ce6843fe2dc520fc27e29ae1c535118478d03e7f172609c41b1ef1b8da6b8dd2d2acd6cd79cac1abbdbd5b99f2c4
   languageName: node
   linkType: hard
 

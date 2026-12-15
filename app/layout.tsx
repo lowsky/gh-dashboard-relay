@@ -18,15 +18,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html
-            lang="en"
-            suppressHydrationWarning
-            style={
-                // avoid annoying flashing on reloading the page while develop
-                {
-                    backgroundColor: '#000',
-                }
-            }>
+        <html lang="en" suppressHydrationWarning>
             <body>
                 <noscript>You need to enable JavaScript to run this app.</noscript>
                 <NextTopLoader />

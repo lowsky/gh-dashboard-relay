@@ -2,15 +2,15 @@
 
 import type { IconButtonProps, SpanProps } from '@chakra-ui/react';
 import { ClientOnly, IconButton, Skeleton, Span } from '@chakra-ui/react';
-import { ThemeProvider, useTheme } from 'next-themes';
-import type { ThemeProviderProps } from 'next-themes';
+import { ThemeProvider, useTheme } from 'cookie-prefs/theme';
+import type { ThemeProviderProps } from 'cookie-prefs/theme';
 import * as React from 'react';
 import { LuMoon, LuSun } from 'react-icons/lu';
 
 export type ColorModeProviderProps = ThemeProviderProps;
 
 export function ColorModeProvider(props: ColorModeProviderProps) {
-    return <ThemeProvider attribute="class" disableTransitionOnChange {...props} />;
+    return <ThemeProvider enableSystem attribute="class" {...props} />;
 }
 
 export type ColorMode = 'light' | 'dark';
