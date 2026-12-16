@@ -3550,9 +3550,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/mdx@npm:16.4.6":
-  version: 16.4.6
-  resolution: "@next/mdx@npm:16.4.6"
+"@next/mdx@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/mdx@npm:16.5.1"
   dependencies:
     source-map: "npm:^0.7.0"
   peerDependencies:
@@ -3563,7 +3563,7 @@ __metadata:
       optional: true
     "@mdx-js/react":
       optional: true
-  checksum: 10c0/d06ce8089e5bcd92eb660787d173315e0206f828d4e683bf042ce8fff97d15f1a681f4b25b1073a7cf0708815c53637621b844cd31eb5d894701e3fb6abb09b3
+  checksum: 10c0/aa090dd057b8b761daf2571afa68764e2827c1ae3b7db6529c34a2345fb0799961ef1aded38520b4a10798e64ab8fdc4aa1198d4c995330d633e464da3d0ede1
   languageName: node
   linkType: hard
 
@@ -8932,7 +8932,7 @@ __metadata:
     "@graphql-eslint/eslint-plugin": "npm:5.0.0"
     "@graphql-tools/schema": "npm:11.0.10"
     "@next/eslint-plugin-next": "npm:16.4.6"
-    "@next/mdx": "npm:16.4.6"
+    "@next/mdx": "npm:16.5.1"
     "@octokit/graphql-schema": "npm:15.26.1"
     "@parcel/watcher": "npm:2.6.0"
     "@storybook/addon-a11y": "npm:10.6.10"
