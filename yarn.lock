@@ -3550,6 +3550,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@next/eslint-plugin-next@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/eslint-plugin-next@npm:16.5.1"
+  dependencies:
+    "@eslint-community/eslint-utils": "npm:4.9.1"
+    fast-glob: "npm:3.3.1"
+  checksum: 10c0/b2e6bfbf6eeb6b9ee4e5047d5e31a12e5e5102075080653e88b84c8611a3be3b4569712809e915a883c78d19beacfac8d984b27dbd77cd8508bde300eca45d33
+  languageName: node
+  linkType: hard
+
 "@next/mdx@npm:16.5.1":
   version: 16.5.1
   resolution: "@next/mdx@npm:16.5.1"
@@ -8931,7 +8941,7 @@ __metadata:
     "@graphql-codegen/typescript-react-apollo": "npm:6.0.1"
     "@graphql-eslint/eslint-plugin": "npm:5.0.0"
     "@graphql-tools/schema": "npm:11.0.10"
-    "@next/eslint-plugin-next": "npm:16.4.6"
+    "@next/eslint-plugin-next": "npm:16.5.1"
     "@next/mdx": "npm:16.5.1"
     "@octokit/graphql-schema": "npm:15.26.1"
     "@parcel/watcher": "npm:2.6.0"
