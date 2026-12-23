@@ -67,7 +67,7 @@
     "@apollo/client": "4.3.12",
     "@chakra-ui/react": "3.38.0",
     "@emotion/react": "11.14.0",
-    "@next/mdx": "16.5.1",
+    "@next/mdx": "16.5.3",
     "@octokit/graphql-schema": "15.26.1",
     "graphql": "17.1.0",
     "inter-ui": "4.1.1",
