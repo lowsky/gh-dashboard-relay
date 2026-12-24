@@ -115,7 +115,7 @@
     "eslint-plugin-relay": "2.1.0",
     "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-storybook": "10.6.10",
-    "globals": "17.14.0",
+    "globals": "17.15.1",
     "nextjs-toploader": "3.9.17",
     "playwright": "1.65.1",
     "prettier": "3.10.3",
