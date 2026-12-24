@@ -107,7 +107,7 @@
     "chromatic": "19.0.3",
     "commander": "15.1.0",
     "cookie-prefs": "0.2.5",
-    "eslint": "10.15.0",
+    "eslint": "10.17.0",
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
