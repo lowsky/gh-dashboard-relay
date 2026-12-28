@@ -8920,9 +8920,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cookie-prefs@npm:0.2.5":
-  version: 0.2.5
-  resolution: "cookie-prefs@npm:0.2.5"
+"cookie-prefs@npm:0.2.7":
+  version: 0.2.7
+  resolution: "cookie-prefs@npm:0.2.7"
   peerDependencies:
     next: ">=14"
     react: ">=18"
@@ -8931,7 +8931,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/30a67dcae29d32b010221426ab2d6cfe34a7cd28f9955a1aee192d909f9bb342aa50c40a59ecd2f4a50f1e8825dab7003201665482ecbb34bb93bfe5e40143e3
+  checksum: 10c0/6d973c73cce7e06682cb34b903f3e39338b1422d198d5a83cc5f8373657050c6b640e79dc8caa53166d0d7fa3b99065e8e534e2dbf57cc4237b24117209169d5
   languageName: node
   linkType: hard
 
@@ -9077,7 +9077,7 @@ __metadata:
     "@vitest/coverage-v8": "npm:5.1.2"
     chromatic: "npm:19.0.3"
     commander: "npm:15.1.0"
-    cookie-prefs: "npm:0.2.5"
+    cookie-prefs: "npm:0.2.7"
     eslint: "npm:10.17.0"
     eslint-config-next: "npm:16.5.3"
     eslint-config-prettier: "npm:10.2.0"
