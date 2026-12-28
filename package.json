@@ -117,7 +117,7 @@
     "eslint-plugin-storybook": "11.1.0",
     "globals": "17.15.1",
     "nextjs-toploader": "3.9.17",
-    "playwright": "1.65.1",
+    "playwright": "1.66.1",
     "prettier": "3.10.3",
     "react": "next",
     "react-dom": "next",
