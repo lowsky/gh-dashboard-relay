@@ -8657,7 +8657,7 @@ __metadata:
     eslint-plugin-sonarjs: "npm:4.2.3"
     eslint-plugin-storybook: "npm:11.1.0"
     globals: "npm:17.15.1"
-    graphql: "npm:17.1.0"
+    graphql: "npm:17.2.0"
     inter-ui: "npm:4.1.1"
     lucide-react: "npm:1.96.0"
     meros: "npm:1.3.2"
@@ -10498,10 +10498,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql@npm:17.1.0":
-  version: 17.1.0
-  resolution: "graphql@npm:17.1.0"
-  checksum: 10c0/7bebb1c13c352577c14e10accd38ce51c642bf8e7bfb474c49790c893636f8abf7d61802c47f3ce413703b0a669220c142de9aed67b3e961da3c00d005c9cfd3
+"graphql@npm:17.2.0":
+  version: 17.2.0
+  resolution: "graphql@npm:17.2.0"
+  checksum: 10c0/150044d81719279a1b8272baf7b3edc4183e91d1220968e93a6f7576b4aad07f1d66e28574e6e89d95a2e2efc479a3691e995ce0d36cba734a300571273f0588
   languageName: node
   linkType: hard
 
